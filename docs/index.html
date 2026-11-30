@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI漫剧 & 真人短剧 · 用户观看偏好分析</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
+  --line:#e6e9f0; --c1:#5b9cf5; --c2:#f3a15c; --c3:#79c48c; --c4:#a78bfa; --c5:#ef6f6c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.layout{display:flex;gap:20px;align-items:flex-start}
+.side{width:240px;flex:0 0 240px;position:sticky;top:20px}
+.main{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:0 2px 10px rgba(31,36,48,.04);margin-bottom:18px}
+.title{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--c1)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .lab{font-size:12px;color:var(--muted);margin-bottom:8px}
+.kpi .num{font-size:26px;font-weight:700;line-height:1.1}
+.kpi .num small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  cursor:pointer;font-size:13px;color:var(--muted);transition:.15s}
+.tab:hover{border-color:var(--c1);color:var(--c1)}
+.tab.on{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:600}
+.f-title{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:12px;cursor:pointer;color:var(--muted);user-select:none}
+.chip.on{background:rgba(91,156,245,.12);border-color:var(--c1);color:var(--c1);font-weight:600}
+.bar-row{display:grid;grid-template-columns:minmax(96px,168px) 1fr 54px;gap:10px;
+  align-items:center;margin:7px 0}
+.bar-lab{font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:18px;border-radius:9px;background:#f0f2f7;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:9px;transition:width .5s ease}
+.bar-val{font-size:12px;color:var(--muted);text-align:right}
+.donut-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut{width:180px;height:180px;border-radius:50%;position:relative;flex:0 0 180px}
+.donut:after{content:"";position:absolute;inset:26px;background:#fff;border-radius:50%}
+.donut-c{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;z-index:2}
+.donut-c b{font-size:20px}.donut-c span{font-size:11px;color:var(--muted)}
+.legend{font-size:12.5px;line-height:2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.group-row{margin:10px 0}
+.group-lab{font-size:12.5px;margin-bottom:5px;color:var(--ink)}
+.dual{display:flex;gap:6px;align-items:center}
+.dual .track{flex:1;height:14px;border-radius:7px;background:#f0f2f7;overflow:hidden}
+.dual .track i{display:block;height:100%;border-radius:7px;transition:width .5s ease}
+.dual small{font-size:11px;color:var(--muted);width:34px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#fafbfe;color:var(--muted);font-weight:600;position:sticky;top:0}
+tbody tr:hover{background:#fafcff}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.empty{color:var(--muted);font-size:13px;padding:16px 0}
+.foot{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
+.filterinfo{font-size:12px;color:var(--muted);margin-bottom:14px}
+@media (max-width:900px){
+  .layout{flex-direction:column}.side{width:100%;flex:auto;position:static}
+  .kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎬 AI漫剧 &amp; 真人短剧 用户观看偏好分析</h1>
+  <div class="sub">数据来源：在线问卷自采数据　｜　浏览器端实时统计，支持人群筛选与图表联动</div>
+
+  <div class="layout">
+    <div class="side">
+      <div class="card">
+        <div class="title">🔍 样本筛选</div>
+        <div class="f-title">年龄段</div>
+        <div class="chips" id="f-age"></div>
+        <div class="f-title">偏好类型</div>
+        <div class="chips" id="f-prefer"></div>
+        <div class="filterinfo" id="filterinfo"></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="kpis" id="kpis"></div>
+      <div class="tabs" id="tabs"></div>
+      <div id="panel"></div>
+      <div class="foot">© 课程作业 · 数据科学与大数据技术专业导论　｜　图表数据可截图、可导出页面</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理"], "factor": ["演员颜值"]}, {"age": "18-22岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["系统流", "恋爱"], "factor": ["画质"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "末世", "悬疑"], "factor": ["广告少", "配音", "画质"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["甜宠"], "factor": ["配音", "更新速度", "演员颜值"]}, {"age": "23-28岁", "period": "晚间", "prefer": "两者无偏好", "theme": ["重生流", "系统流"], "factor": ["剧情", "更新速度"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["恋爱"], "factor": ["剧情", "配音", "题材新颖"]}, {"age": "29-35岁", "period": "周末", "prefer": "两者无偏好", "theme": ["家庭伦理", "末世"], "factor": ["剧情"]}, {"age": "23-28岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["更新速度", "配音"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["逆袭"], "factor": ["演员颜值", "题材新颖", "剧情"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["恋爱"], "factor": ["更新速度", "演员颜值"]}, {"age": "23-28岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理"], "factor": ["题材新颖"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "通勤", "prefer": "两者无偏好", "theme": ["恋爱", "重生流", "甜宠"], "factor": ["画质"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["悬疑", "甜宠", "重生流"], "factor": ["广告少"]}, {"age": "35岁以上", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["画质", "演员颜值", "配音"]}, {"age": "18-22岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["逆袭", "恋爱"], "factor": ["演员颜值"]}, {"age": "18-22岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["末世", "系统流", "甜宠"], "factor": ["画质", "配音"]}, {"age": "18-22岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["更新速度", "演员颜值", "广告少"]}, {"age": "23-28岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["系统流"], "factor": ["更新速度", "配音", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理", "系统流"], "factor": ["广告少"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["悬疑", "重生流", "逆袭"], "factor": ["演员颜值", "画质", "更新速度"]}, {"age": "35岁以上", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["恋爱", "系统流", "重生流"], "factor": ["剧情"]}, {"age": "29-35岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理"], "factor": ["剧情"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["广告少"]}, {"age": "23-28岁", "period": "睡前", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["广告少", "题材新颖", "配音"]}, {"age": "23-28岁", "period": "通勤", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["系统流", "末世"], "factor": ["演员颜值", "剧情", "题材新颖"]}, {"age": "35岁以上", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理"], "factor": ["画质"]}, {"age": "35岁以上", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["恋爱", "重生流"], "factor": ["配音"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["系统流", "恋爱", "重生流"], "factor": ["配音"]}, {"age": "35岁以上", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["系统流", "重生流"], "factor": ["剧情", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["恋爱", "重生流", "悬疑"], "factor": ["画质", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["恋爱", "逆袭", "悬疑"], "factor": ["剧情"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["家庭伦理"], "factor": ["剧情", "广告少"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["重生流", "家庭伦理", "末世"], "factor": ["广告少", "题材新颖", "更新速度"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "甜宠"], "factor": ["画质", "演员颜值"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["系统流"], "factor": ["广告少", "题材新颖"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["逆袭", "重生流", "甜宠"], "factor": ["画质"]}, {"age": "29-35岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["逆袭", "恋爱", "末世"], "factor": ["剧情", "演员颜值", "广告少"]}, {"age": "29-35岁", "period": "午休", "prefer": "两者无偏好", "theme": ["逆袭"], "factor": ["剧情"]}, {"age": "23-28岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["演员颜值"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["重生流"], "factor": ["配音", "更新速度", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "偏向AI漫剧", "theme": ["逆袭", "重生流", "末世"], "factor": ["广告少", "演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["甜宠"], "factor": ["剧情", "更新速度", "广告少"]}, {"age": "23-28岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世", "悬疑"], "factor": ["更新速度"]}, {"age": "23-28岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["悬疑", "逆袭"], "factor": ["画质", "题材新颖", "演员颜值"]}, {"age": "23-28岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世", "悬疑", "家庭伦理"], "factor": ["题材新颖", "演员颜值", "画质"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["悬疑"], "factor": ["题材新颖"]}, {"age": "35岁以上", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["末世", "甜宠"], "factor": ["画质"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["重生流", "悬疑"], "factor": ["更新速度", "演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["重生流"], "factor": ["画质", "广告少"]}, {"age": "29-35岁", "period": "午休", "prefer": "偏向真人短剧", "theme": ["末世", "恋爱"], "factor": ["配音", "广告少"]}, {"age": "18-22岁", "period": "通勤", "prefer": "两者无偏好", "theme": ["逆袭"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "甜宠", "恋爱"], "factor": ["演员颜值"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["逆袭"], "factor": ["更新速度", "演员颜值", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向AI漫剧", "theme": ["甜宠", "重生流", "家庭伦理"], "factor": ["配音", "演员颜值", "画质"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向AI漫剧", "theme": ["逆袭"], "factor": ["画质", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["家庭伦理", "逆袭", "恋爱"], "factor": ["画质", "演员颜值", "剧情"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["末世", "系统流", "重生流"], "factor": ["更新速度", "画质", "演员颜值"]}];
+
+const MODULES = ["用户画像","观看习惯","偏好与题材","影响因素","原始数据"];
+const PAL = ["#5b9cf5","#f3a15c","#79c48c","#a78bfa","#ef6f6c","#4dd0e1","#ffb74d","#8d9bb5"];
+const state = {module:"用户画像", age:new Set(), prefer:new Set()};
+
+const uniq = k => [...new Set(DATA.map(r=>r[k]).filter(Boolean))].sort();
+const incl = (set,k) => set.size===0 || set.has(k);
+
+function active(){
+  return DATA.filter(r => incl(state.age,r.age) && incl(state.prefer,r.prefer));
+}
+function count(arr){const m=new Map();arr.forEach(v=>m.set(v,(m.get(v)||0)+1));
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]);}
+function flat(rows,k){const out=[];rows.forEach(r=>(r[k]||[]).forEach(v=>out.push(v)));return out;}
+
+function bars(list,color,total){
+  if(!list.length) return '<div class="empty">该题暂无有效数据</div>';
+  const max = list[0][1];
+  return list.map(([k,v])=>`
+    <div class="bar-row">
+      <div class="bar-lab" title="${esc(k)}">${esc(shorten(k))}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100).toFixed(1)}%;background:${color}"></div></div>
+      <div class="bar-val">${v}${total?' 人':' 人次'}</div>
+    </div>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function shorten(s){return String(s).replace(/偏向/g,'').replace(/两者无偏好/g,'无明显偏好');}
+
+function donut(list,wrapTitle){
+  const total = list.reduce((s,x)=>s+x[1],0);
+  if(!total) return '<div class="empty">该题暂无有效数据</div>';
+  let acc=0, stops=[];
+  list.forEach(([k,v],i)=>{
+    const a=acc/total*360, b=(acc+v)/total*360;
+    stops.push(`${PAL[i%PAL.length]} ${a}deg ${b}deg`);
+    acc+=v;
+  });
+  const legend = list.map(([k,v],i)=>
+    `<div><span class="dot" style="background:${PAL[i%PAL.length]}"></span>${esc(shorten(k))}　${v} 人（${(v/total*100).toFixed(0)}%）</div>`).join('');
+  return `<div class="donut-box">
+    <div class="donut" style="background:conic-gradient(${stops.join(',')})">
+      <div class="donut-c"><b>${total}</b><span>有效样本</span></div>
+    </div><div class="legend">${legend}</div></div>`;
+}
+
+function crossBars(rows){
+  const groups = ["AI漫剧","真人短剧","无明显偏好"];
+  const themes = count(flat(rows,"theme")).slice(0,8).map(x=>x[0]);
+  if(!themes.length) return '<div class="empty">该题暂无有效数据</div>';
+  return themes.map(t=>{
+    const vals = groups.map(g=>rows.filter(r=>shorten(r.prefer||'')===g && (r.theme||[]).includes(t)).length);
+    const max = Math.max(...vals,1);
+    return `<div class="group-row"><div class="group-lab">${esc(t)}</div>
+      ${groups.map((g,i)=>`<div class="dual"><div class="track"><i style="width:${(vals[i]/max*100).toFixed(1)}%;background:${PAL[i]}"></i></div><small>${vals[i]}人</small></div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function render(){
+  const rows = active();
+  const n = rows.length;
+  const pref = count(rows.map(r=>r.prefer).filter(Boolean));
+  const ai = pref.filter(x=>/AI漫剧/.test(x[0])).reduce((s,x)=>s+x[1],0);
+  const real = pref.filter(x=>/真人短剧/.test(x[0])).reduce((s,x)=>s+x[1],0);
+
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="lab">有效样本数</div><div class="num">${n}<small>份</small></div></div>
+    <div class="kpi"><div class="lab">AI漫剧偏好人数</div><div class="num">${ai}<small>${n?(ai/n*100).toFixed(0):0}%</small></div></div>
+    <div class="kpi"><div class="lab">真人短剧偏好人数</div><div class="num">${real}<small>${n?(real/n*100).toFixed(0):0}%</small></div></div>
+    <div class="kpi"><div class="lab">无明显偏好人数</div><div class="num">${n-ai-real}<small>${n?((n-ai-real)/n*100).toFixed(0):0}%</small></div></div>`;
+
+  document.getElementById('filterinfo').textContent = `当前筛选：${n} / ${DATA.length} 份`;
+
+  let html = "";
+  if(state.module==="用户画像"){
+    html = `<div class="grid2">
+      <div class="card"><div class="title">年龄分布</div>${bars(count(rows.map(r=>r.age).filter(Boolean)),PAL[0],true)}</div>
+      <div class="card"><div class="title">偏好构成</div>${donut(count(rows.map(r=>r.prefer).filter(Boolean)))}</div>
+    </div>`;
+  } else if(state.module==="观看习惯"){
+    html = `<div class="card"><div class="title">📺 观看时段（多选，按选择人次统计）</div>
+      ${bars(count(flat(rows,"period")),PAL[2],false)}</div>`;
+  } else if(state.module==="偏好与题材"){
+    html = `<div class="card"><div class="title">偏好构成</div>${donut(count(rows.map(r=>r.prefer).filter(Boolean)))}</div>
+      <div class="card"><div class="title">🎯 偏好题材排行（多选拆分）</div>${bars(count(flat(rows,"theme")),PAL[3],false)}</div>
+      <div class="card"><div class="title">🧩 不同偏好人群的题材差异</div>${crossBars(rows)}</div>`;
+  } else if(state.module==="影响因素"){
+    html = `<div class="card"><div class="title">⚖️ 选择短剧时的影响因素（多选）</div>
+      ${bars(count(flat(rows,"factor")),PAL[1],false)}</div>`;
+  } else {
+    const ths = ["年龄段","偏好类型","观看时段","偏好题材","影响因素"];
+    html = `<div class="card"><div class="title">📄 问卷原始数据（当前筛选结果）</div>
+      <div class="scroll"><table><thead><tr>${ths.map(t=>`<th>${t}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r=>`<tr>${[r.age,r.prefer,r.period,(r.theme||[]).join('、'),(r.factor||[]).join('、')]
+        .map(v=>`<td>${esc(v||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  document.getElementById('panel').innerHTML = html;
+}
+
+function chips(box, values, set){
+  box.innerHTML = values.map(v=>`<span class="chip ${set.has(v)?'on':''}" data-v="${esc(v)}">${esc(shorten(v))}</span>`).join('');
+  [...box.children].forEach(el=>el.onclick=()=>{
+    const v = el.dataset.v;
+    set.has(v) ? set.delete(v) : set.add(v);
+    el.classList.toggle('on');
+    render();
+  });
+}
+
+function initFilters(){
+  chips(document.getElementById('f-age'), uniq('age'), state.age);
+  chips(document.getElementById('f-prefer'), uniq('prefer'), state.prefer);
+}
+
+function initTabs(){
+  const box = document.getElementById('tabs');
+  box.innerHTML = MODULES.map(m=>`<div class="tab ${state.module===m?'on':''}" data-m="${m}">${m}</div>`).join('');
+  [...box.children].forEach(el=>el.onclick=()=>{
+    state.module = el.dataset.m;
+    [...box.children].forEach(c=>c.classList.toggle('on', c.dataset.m===state.module));
+    render();
+  });
+}
+
+initFilters(); initTabs(); render();
+</script>
+</body>
+</html>
