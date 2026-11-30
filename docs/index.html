@@ -6,20 +6,20 @@
 <title>AI漫剧 & 真人短剧 · 用户观看偏好分析</title>
 <style>
 :root{
-  --bg:#f5f7fb; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
-  --line:#e6e9f0; --c1:#5b9cf5; --c2:#f3a15c; --c3:#79c48c; --c4:#a78bfa; --c5:#ef6f6c;
+  --bg:#f4f6fb; --card:#fff; --ink:#1e2430; --muted:#6b7280; --line:#e6e9f0;
+  --c1:#4f8ef7; --c2:#f0994a; --c3:#5fc08a; --c4:#a58bf5; --c5:#ef6b6b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
-h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 20px 60px;}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:24px}
 .layout{display:flex;gap:20px;align-items:flex-start}
-.side{width:240px;flex:0 0 240px;position:sticky;top:20px}
+.side{width:238px;flex:0 0 238px;position:sticky;top:20px}
 .main{flex:1;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:18px 18px 16px;box-shadow:0 2px 10px rgba(31,36,48,.04);margin-bottom:18px}
+  padding:18px;box-shadow:0 2px 10px rgba(30,36,48,.04);margin-bottom:18px}
 .title{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:8px}
 .title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--c1)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
@@ -36,37 +36,43 @@ h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;
   font-size:12px;cursor:pointer;color:var(--muted);user-select:none}
-.chip.on{background:rgba(91,156,245,.12);border-color:var(--c1);color:var(--c1);font-weight:600}
-.bar-row{display:grid;grid-template-columns:minmax(96px,168px) 1fr 54px;gap:10px;
+.chip.on{background:rgba(79,142,247,.12);border-color:var(--c1);color:var(--c1);font-weight:600}
+.bar-row{display:grid;grid-template-columns:minmax(96px,172px) 1fr 62px;gap:10px;
   align-items:center;margin:7px 0}
-.bar-lab{font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar-track{height:18px;border-radius:9px;background:#f0f2f7;position:relative;overflow:hidden}
+.bar-lab{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:18px;border-radius:9px;background:#eff1f7;overflow:hidden}
 .bar-fill{height:100%;border-radius:9px;transition:width .5s ease}
 .bar-val{font-size:12px;color:var(--muted);text-align:right}
 .donut-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.donut{width:180px;height:180px;border-radius:50%;position:relative;flex:0 0 180px}
+.donut{width:176px;height:176px;border-radius:50%;position:relative;flex:0 0 176px}
 .donut:after{content:"";position:absolute;inset:26px;background:#fff;border-radius:50%}
 .donut-c{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;z-index:2}
 .donut-c b{font-size:20px}.donut-c span{font-size:11px;color:var(--muted)}
 .legend{font-size:12.5px;line-height:2}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.group-row{margin:10px 0}
-.group-lab{font-size:12.5px;margin-bottom:5px;color:var(--ink)}
-.dual{display:flex;gap:6px;align-items:center}
-.dual .track{flex:1;height:14px;border-radius:7px;background:#f0f2f7;overflow:hidden}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.group-row{margin:11px 0}
+.group-lab{font-size:12.5px;margin-bottom:5px}
+.dual{display:flex;gap:6px;align-items:center;margin:3px 0}
+.dual .track{flex:1;height:13px;border-radius:7px;background:#eff1f7;overflow:hidden}
 .dual .track i{display:block;height:100%;border-radius:7px;transition:width .5s ease}
-.dual small{font-size:11px;color:var(--muted);width:34px;text-align:right}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.dual small{font-size:11px;color:var(--muted);width:38px;text-align:right}
+.stack-row{margin:9px 0}
+.stack-lab{font-size:12.5px;margin-bottom:5px;display:flex;justify-content:space-between}
+.stack-lab small{color:var(--muted)}
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eff1f7}
+.stack i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
 th{background:#fafbfe;color:var(--muted);font-weight:600;position:sticky;top:0}
 tbody tr:hover{background:#fafcff}
-.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
-.empty{color:var(--muted);font-size:13px;padding:16px 0}
+.scroll{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}
 .foot{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
-.filterinfo{font-size:12px;color:var(--muted);margin-bottom:14px}
-@media (max-width:900px){
+.filterinfo{font-size:12px;color:var(--muted)}
+.scale-legend{font-size:11.5px;color:var(--muted);margin-top:12px}
+@media (max-width:920px){
   .layout{flex-direction:column}.side{width:100%;flex:auto;position:static}
   .kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
 }
@@ -75,7 +81,7 @@ tbody tr:hover{background:#fafcff}
 <body>
 <div class="wrap">
   <h1>🎬 AI漫剧 &amp; 真人短剧 用户观看偏好分析</h1>
-  <div class="sub">数据来源：在线问卷自采数据　｜　浏览器端实时统计，支持人群筛选与图表联动</div>
+  <div class="sub">数据来源：问卷星在线问卷（自采数据，回收 64 份，剔除「两类都没看过」后有效 61 份）　｜　浏览器端实时统计，支持人群筛选与图表联动</div>
 
   <div class="layout">
     <div class="side">
@@ -85,6 +91,8 @@ tbody tr:hover{background:#fafcff}
         <div class="chips" id="f-age"></div>
         <div class="f-title">偏好类型</div>
         <div class="chips" id="f-prefer"></div>
+        <div class="f-title">身份</div>
+        <div class="chips" id="f-role"></div>
         <div class="filterinfo" id="filterinfo"></div>
       </div>
     </div>
@@ -93,42 +101,42 @@ tbody tr:hover{background:#fafcff}
       <div class="kpis" id="kpis"></div>
       <div class="tabs" id="tabs"></div>
       <div id="panel"></div>
-      <div class="foot">© 课程作业 · 数据科学与大数据技术专业导论　｜　图表数据可截图、可导出页面</div>
+      <div class="foot">© 课程作业 · 数据科学与大数据技术专业导论　｜　图表数据可截图，网页可整页导出</div>
     </div>
   </div>
 </div>
 
 <script>
-const DATA = [{"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理"], "factor": ["演员颜值"]}, {"age": "18-22岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["系统流", "恋爱"], "factor": ["画质"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "末世", "悬疑"], "factor": ["广告少", "配音", "画质"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["甜宠"], "factor": ["配音", "更新速度", "演员颜值"]}, {"age": "23-28岁", "period": "晚间", "prefer": "两者无偏好", "theme": ["重生流", "系统流"], "factor": ["剧情", "更新速度"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["恋爱"], "factor": ["剧情", "配音", "题材新颖"]}, {"age": "29-35岁", "period": "周末", "prefer": "两者无偏好", "theme": ["家庭伦理", "末世"], "factor": ["剧情"]}, {"age": "23-28岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["更新速度", "配音"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["逆袭"], "factor": ["演员颜值", "题材新颖", "剧情"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["恋爱"], "factor": ["更新速度", "演员颜值"]}, {"age": "23-28岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理"], "factor": ["题材新颖"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "通勤", "prefer": "两者无偏好", "theme": ["恋爱", "重生流", "甜宠"], "factor": ["画质"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["悬疑", "甜宠", "重生流"], "factor": ["广告少"]}, {"age": "35岁以上", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["画质", "演员颜值", "配音"]}, {"age": "18-22岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["逆袭", "恋爱"], "factor": ["演员颜值"]}, {"age": "18-22岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["末世", "系统流", "甜宠"], "factor": ["画质", "配音"]}, {"age": "18-22岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["更新速度", "演员颜值", "广告少"]}, {"age": "23-28岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["系统流"], "factor": ["更新速度", "配音", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理", "系统流"], "factor": ["广告少"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["悬疑", "重生流", "逆袭"], "factor": ["演员颜值", "画质", "更新速度"]}, {"age": "35岁以上", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["恋爱", "系统流", "重生流"], "factor": ["剧情"]}, {"age": "29-35岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理"], "factor": ["剧情"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["广告少"]}, {"age": "23-28岁", "period": "睡前", "prefer": "偏向AI漫剧", "theme": ["甜宠"], "factor": ["广告少", "题材新颖", "配音"]}, {"age": "23-28岁", "period": "通勤", "prefer": "两者无偏好", "theme": ["重生流"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["系统流", "末世"], "factor": ["演员颜值", "剧情", "题材新颖"]}, {"age": "35岁以上", "period": "睡前", "prefer": "两者无偏好", "theme": ["家庭伦理"], "factor": ["画质"]}, {"age": "35岁以上", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["恋爱", "重生流"], "factor": ["配音"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["系统流", "恋爱", "重生流"], "factor": ["配音"]}, {"age": "35岁以上", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["系统流", "重生流"], "factor": ["剧情", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["恋爱", "重生流", "悬疑"], "factor": ["画质", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["恋爱", "逆袭", "悬疑"], "factor": ["剧情"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["家庭伦理"], "factor": ["剧情", "广告少"]}, {"age": "23-28岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["重生流", "家庭伦理", "末世"], "factor": ["广告少", "题材新颖", "更新速度"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "甜宠"], "factor": ["画质", "演员颜值"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["系统流"], "factor": ["广告少", "题材新颖"]}, {"age": "18-22岁", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["逆袭", "重生流", "甜宠"], "factor": ["画质"]}, {"age": "29-35岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["逆袭", "恋爱", "末世"], "factor": ["剧情", "演员颜值", "广告少"]}, {"age": "29-35岁", "period": "午休", "prefer": "两者无偏好", "theme": ["逆袭"], "factor": ["剧情"]}, {"age": "23-28岁", "period": "睡前", "prefer": "偏向真人短剧", "theme": ["末世"], "factor": ["演员颜值"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["重生流"], "factor": ["配音", "更新速度", "剧情"]}, {"age": "18-22岁", "period": "睡前", "prefer": "偏向AI漫剧", "theme": ["逆袭", "重生流", "末世"], "factor": ["广告少", "演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["甜宠"], "factor": ["剧情", "更新速度", "广告少"]}, {"age": "23-28岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世", "悬疑"], "factor": ["更新速度"]}, {"age": "23-28岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["悬疑", "逆袭"], "factor": ["画质", "题材新颖", "演员颜值"]}, {"age": "23-28岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["末世", "悬疑", "家庭伦理"], "factor": ["题材新颖", "演员颜值", "画质"]}, {"age": "29-35岁", "period": "晚间", "prefer": "偏向AI漫剧", "theme": ["悬疑"], "factor": ["题材新颖"]}, {"age": "35岁以上", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["末世", "甜宠"], "factor": ["画质"]}, {"age": "18-22岁", "period": "晚间", "prefer": "偏向真人短剧", "theme": ["重生流", "悬疑"], "factor": ["更新速度", "演员颜值"]}, {"age": "35岁以上", "period": "周末", "prefer": "偏向真人短剧", "theme": ["重生流"], "factor": ["画质", "广告少"]}, {"age": "29-35岁", "period": "午休", "prefer": "偏向真人短剧", "theme": ["末世", "恋爱"], "factor": ["配音", "广告少"]}, {"age": "18-22岁", "period": "通勤", "prefer": "两者无偏好", "theme": ["逆袭"], "factor": ["演员颜值"]}, {"age": "35岁以上", "period": "午休", "prefer": "偏向AI漫剧", "theme": ["家庭伦理", "甜宠", "恋爱"], "factor": ["演员颜值"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向真人短剧", "theme": ["逆袭"], "factor": ["更新速度", "演员颜值", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向AI漫剧", "theme": ["甜宠", "重生流", "家庭伦理"], "factor": ["配音", "演员颜值", "画质"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向AI漫剧", "theme": ["逆袭"], "factor": ["画质", "配音"]}, {"age": "29-35岁", "period": "通勤", "prefer": "偏向真人短剧", "theme": ["家庭伦理", "逆袭", "恋爱"], "factor": ["画质", "演员颜值", "剧情"]}, {"age": "29-35岁", "period": "周末", "prefer": "偏向AI漫剧", "theme": ["末世", "系统流", "重生流"], "factor": ["更新速度", "画质", "演员颜值"]}];
+const DATA = [{"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "5～15 分钟", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "家庭伦理", "末世生存", "玄幻修仙", "年代创业", "豪门都市", "系统流", "喜剧搞笑", "其他"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感", "其他"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "课后/下班傍晚（17:00–19:00）", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "末世生存", "玄幻修仙", "豪门都市", "系统流", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 2, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 2}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "午休（12:00–14:00）", "dur": "5 分钟以内", "prefer": "AI漫剧", "theme": ["逆袭爽文", "甜宠恋爱"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感", "其他"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "40岁以上", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "午休（12:00–14:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["逆袭爽文", "豪门都市", "喜剧搞笑"], "factor": ["剧情吸引力", "剧情集数", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 4}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["逆袭爽文"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "其他空闲时间", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["豪门都市"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 4}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "课后/下班傍晚（17:00–19:00）", "dur": "15～30 分钟", "prefer": "AI漫剧", "theme": ["悬疑推理", "末世生存", "豪门都市", "喜剧搞笑"], "factor": ["剧情吸引力", "演员颜值", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 2, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 4}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "家庭伦理", "末世生存"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "31-40岁", "gender": "男", "role": "上班族", "seen": "只看过AI漫剧", "freq": "一周2~4次", "period": "睡前（20:00–23:00）", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["逆袭爽文"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "40岁以上", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["甜宠恋爱", "年代创业"], "factor": ["剧情吸引力", "更新快慢", "演员颜值"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 5}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "家庭伦理", "末世生存", "玄幻修仙", "年代创业", "豪门都市", "系统流", "喜剧搞笑", "其他"], "factor": ["更新快慢", "演员颜值", "配音效果", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "无明显偏好", "theme": ["喜剧搞笑"], "factor": ["配音效果", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 2, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "午休（12:00–14:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "玄幻修仙", "年代创业", "豪门都市", "系统流", "喜剧搞笑"], "factor": ["演员颜值", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["悬疑推理", "末世生存"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 2}}, {"age": "18-22岁", "gender": "女", "role": "其他", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["古装", "甜宠恋爱", "豪门都市"], "factor": ["剧情吸引力", "演员颜值", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 1}}, {"age": "40岁以上", "gender": "女", "role": "上班族", "seen": "只看过真人短剧", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["古装", "甜宠恋爱", "豪门都市"], "factor": ["剧情吸引力", "演员颜值", "剧情集数"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 1, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "课后/下班傍晚（17:00–19:00）", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["豪门都市", "系统流"], "factor": ["剧情吸引力", "演员颜值", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 2, "AI漫剧完整看完": 2, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 2}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "通勤路上", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "玄幻修仙", "年代创业", "豪门都市", "系统流"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 2}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "只看过AI漫剧", "freq": "很少看(每月几次或更少)", "period": "睡前（20:00–23:00）", "dur": "5 分钟以内", "prefer": "AI漫剧", "theme": ["其他"], "factor": ["剧情吸引力", "更新快慢", "演员颜值"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["年代创业", "豪门都市", "喜剧搞笑"], "factor": ["剧情吸引力", "演员颜值", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "末世生存", "玄幻修仙", "豪门都市", "系统流", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "剧情集数", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "15～30 分钟", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "家庭伦理", "末世生存", "玄幻修仙", "年代创业", "豪门都市", "系统流", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感", "其他"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["甜宠恋爱", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["古装", "甜宠恋爱", "悬疑推理", "豪门都市"], "factor": ["演员颜值"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 1}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["古装", "甜宠恋爱", "悬疑推理", "豪门都市", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 1}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "课后/下班傍晚（17:00–19:00）", "dur": "15～30 分钟", "prefer": "AI漫剧", "theme": ["悬疑推理", "家庭伦理", "末世生存", "年代创业", "豪门都市", "系统流"], "factor": ["剧情吸引力", "画面观感"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["喜剧搞笑"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "15～30 分钟", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "悬疑推理", "家庭伦理", "末世生存", "喜剧搞笑", "其他"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理"], "factor": ["剧情吸引力", "演员颜值", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "其他空闲时间", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["逆袭爽文", "其他"], "factor": ["剧情吸引力", "更新快慢", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 4}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "几乎每天都看", "period": "午休（12:00–14:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["甜宠恋爱"], "factor": ["更新快慢"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "5～15 分钟", "prefer": "无明显偏好", "theme": ["古装", "甜宠恋爱", "悬疑推理", "家庭伦理"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "无明显偏好", "theme": ["古装"], "factor": ["剧情吸引力", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "15～30 分钟", "prefer": "AI漫剧", "theme": ["逆袭爽文", "末世生存", "系统流"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 2, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 1}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "午休（12:00–14:00）", "dur": "5 分钟以内", "prefer": "真人短剧", "theme": ["逆袭爽文"], "factor": ["剧情吸引力", "更新快慢", "演员颜值"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["古装", "甜宠恋爱", "家庭伦理", "年代创业", "豪门都市", "系统流", "喜剧搞笑", "其他"], "factor": ["剧情吸引力", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 4}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "只看过AI漫剧", "freq": "几乎每天都看", "period": "午休（12:00–14:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "悬疑推理", "喜剧搞笑"], "factor": ["剧情吸引力", "演员颜值", "配音效果", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 3}}, {"age": "40岁以上", "gender": "男", "role": "自由职业", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "无明显偏好", "theme": ["其他"], "factor": ["画面观感", "其他"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "系统流"], "factor": ["剧情吸引力", "演员颜值", "剧情集数", "画面观感"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "午休（12:00–14:00）", "dur": "5～15 分钟", "prefer": "AI漫剧", "theme": ["悬疑推理", "玄幻修仙"], "factor": ["剧情吸引力", "演员颜值", "剧情集数", "节奏紧凑程度", "广告数量"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 2, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "睡前（20:00–23:00）", "dur": "5～15 分钟", "prefer": "无明显偏好", "theme": ["其他"], "factor": ["剧情吸引力", "画面观感"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 1}}, {"age": "18岁以下", "gender": "女", "role": "中学生", "seen": "只看过AI漫剧", "freq": "一周2~4次", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "末世生存", "玄幻修仙", "系统流", "喜剧搞笑"], "factor": ["剧情吸引力", "演员颜值", "配音效果", "剧情集数", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 1}}, {"age": "18岁以下", "gender": "女", "role": "中学生", "seen": "两类都看过", "freq": "一周2~4次", "period": "课后/下班傍晚（17:00–19:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "甜宠恋爱"], "factor": ["剧情吸引力", "演员颜值", "画面观感"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 2, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "无明显偏好", "theme": ["悬疑推理", "豪门都市"], "factor": ["剧情吸引力", "演员颜值"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "女", "role": "在校大学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "无明显偏好", "theme": ["悬疑推理"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "18-22岁", "gender": "男", "role": "在校大学生", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["逆袭爽文", "玄幻修仙", "豪门都市"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "剧情集数", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "18-22岁", "gender": "女", "role": "中学生", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5～15 分钟", "prefer": "无明显偏好", "theme": ["悬疑推理", "家庭伦理"], "factor": ["演员颜值"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "40岁以上", "gender": "男", "role": "上班族", "seen": "两类都看过", "freq": "一周2~4次", "period": "课后/下班傍晚（17:00–19:00）", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["古装", "悬疑推理", "家庭伦理"], "factor": ["剧情吸引力", "剧情集数", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 5}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["悬疑推理", "玄幻修仙"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 2, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 2, "真人剧情逻辑更稳定": 3}}, {"age": "40岁以上", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["悬疑推理"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "悬疑推理", "家庭伦理", "系统流", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "剧情集数", "广告数量"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 5, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 5, "真人剧情逻辑更稳定": 5}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "一周2~4次", "period": "其他空闲时间", "dur": "15～30 分钟", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "喜剧搞笑"], "factor": ["剧情吸引力", "演员颜值", "剧情集数"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 5, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 4}}, {"age": "40岁以上", "gender": "女", "role": "其他", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "真人短剧", "theme": ["古装", "家庭伦理"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 5}}, {"age": "31-40岁", "gender": "女", "role": "自由职业", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "睡前（20:00–23:00）", "dur": "15～30 分钟", "prefer": "真人短剧", "theme": ["悬疑推理"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 4}}, {"age": "31-40岁", "gender": "男", "role": "其他", "seen": "只看过真人短剧", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "30 分钟以上", "prefer": "无明显偏好", "theme": ["逆袭爽文", "古装", "悬疑推理"], "factor": ["剧情吸引力", "更新快慢"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 3}}, {"age": "23-30岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "一周1次以内", "period": "睡前（20:00–23:00）", "dur": "15～30 分钟", "prefer": "真人短剧", "theme": ["逆袭爽文", "古装", "甜宠恋爱", "家庭伦理", "豪门都市"], "factor": ["剧情吸引力", "演员颜值", "配音效果", "节奏紧凑程度", "广告数量", "画面观感"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 2, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 4}}, {"age": "23-30岁", "gender": "男", "role": "上班族", "seen": "只看过AI漫剧", "freq": "一周2~4次", "period": "其他空闲时间", "dur": "15～30 分钟", "prefer": "AI漫剧", "theme": ["其他"], "factor": ["剧情吸引力"], "scores": {"真人短剧完整看完": 1, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 1, "AI漫剧更新更快选择更多": 1, "真人剧情逻辑更稳定": 1}}, {"age": "31-40岁", "gender": "女", "role": "其他", "seen": "两类都看过", "freq": "几乎每天都看", "period": "睡前（20:00–23:00）", "dur": "30 分钟以上", "prefer": "AI漫剧", "theme": ["逆袭爽文", "甜宠恋爱", "家庭伦理"], "factor": ["剧情吸引力", "更新快慢", "演员颜值", "配音效果"], "scores": {"真人短剧完整看完": 3, "AI漫剧完整看完": 3, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 3, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 3}}, {"age": "31-40岁", "gender": "女", "role": "上班族", "seen": "两类都看过", "freq": "很少看(每月几次或更少)", "period": "其他空闲时间", "dur": "5 分钟以内", "prefer": "真人短剧", "theme": ["悬疑推理", "喜剧搞笑"], "factor": ["剧情吸引力", "节奏紧凑程度", "广告数量"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 1, "AI漫剧画风更吸引我": 1, "真人演员更有代入感": 5, "AI漫剧更新更快选择更多": 1, "真人剧情逻辑更稳定": 1}}, {"age": "40岁以上", "gender": "男", "role": "上班族", "seen": "两类都看过", "freq": "一周2~4次", "period": "其他空闲时间", "dur": "15～30 分钟", "prefer": "无明显偏好", "theme": ["古装", "悬疑推理", "末世生存", "玄幻修仙", "喜剧搞笑"], "factor": ["剧情吸引力", "配音效果", "节奏紧凑程度"], "scores": {"真人短剧完整看完": 4, "AI漫剧完整看完": 4, "AI漫剧画风更吸引我": 4, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 4, "真人剧情逻辑更稳定": 4}}, {"age": "40岁以上", "gender": "女", "role": "自由职业", "seen": "只看过真人短剧", "freq": "一周1次以内", "period": "其他空闲时间", "dur": "15～30 分钟", "prefer": "真人短剧", "theme": ["古装", "悬疑推理", "喜剧搞笑"], "factor": ["剧情吸引力", "更新快慢", "画面观感"], "scores": {"真人短剧完整看完": 5, "AI漫剧完整看完": 2, "AI漫剧画风更吸引我": 3, "真人演员更有代入感": 4, "AI漫剧更新更快选择更多": 3, "真人剧情逻辑更稳定": 4}}];
+const RATINGS = ["真人短剧完整看完", "AI漫剧完整看完", "AI漫剧画风更吸引我", "真人演员更有代入感", "AI漫剧更新更快选择更多", "真人剧情逻辑更稳定"];
 
-const MODULES = ["用户画像","观看习惯","偏好与题材","影响因素","原始数据"];
-const PAL = ["#5b9cf5","#f3a15c","#79c48c","#a78bfa","#ef6f6c","#4dd0e1","#ffb74d","#8d9bb5"];
-const state = {module:"用户画像", age:new Set(), prefer:new Set()};
+const MODULES = ["用户画像","观看习惯","偏好与题材","影响因素","认知评价","原始数据"];
+const PAL = ["#4f8ef7","#f0994a","#5fc08a","#a58bf5","#ef6b6b","#4dc9d8","#f2c14e","#8d9bb5"];
+const state = {module:"用户画像", age:new Set(), prefer:new Set(), role:new Set()};
 
 const uniq = k => [...new Set(DATA.map(r=>r[k]).filter(Boolean))].sort();
 const incl = (set,k) => set.size===0 || set.has(k);
-
 function active(){
-  return DATA.filter(r => incl(state.age,r.age) && incl(state.prefer,r.prefer));
+  return DATA.filter(r => incl(state.age,r.age) && incl(state.prefer,r.prefer) && incl(state.role,r.role));
 }
-function count(arr){const m=new Map();arr.forEach(v=>m.set(v,(m.get(v)||0)+1));
-  return [...m.entries()].sort((a,b)=>b[1]-a[1]);}
+function count(arr){
+  const m=new Map(); arr.forEach(v=>m.set(v,(m.get(v)||0)+1));
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]);
+}
 function flat(rows,k){const out=[];rows.forEach(r=>(r[k]||[]).forEach(v=>out.push(v)));return out;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
-function bars(list,color,total){
+function bars(list,color,unit){
   if(!list.length) return '<div class="empty">该题暂无有效数据</div>';
   const max = list[0][1];
   return list.map(([k,v])=>`
     <div class="bar-row">
-      <div class="bar-lab" title="${esc(k)}">${esc(shorten(k))}</div>
+      <div class="bar-lab" title="${esc(k)}">${esc(k)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100).toFixed(1)}%;background:${color}"></div></div>
-      <div class="bar-val">${v}${total?' 人':' 人次'}</div>
+      <div class="bar-val">${v}${unit}</div>
     </div>`).join('');
 }
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function shorten(s){return String(s).replace(/偏向/g,'').replace(/两者无偏好/g,'无明显偏好');}
-
-function donut(list,wrapTitle){
+function donut(list){
   const total = list.reduce((s,x)=>s+x[1],0);
   if(!total) return '<div class="empty">该题暂无有效数据</div>';
   let acc=0, stops=[];
@@ -138,69 +146,110 @@ function donut(list,wrapTitle){
     acc+=v;
   });
   const legend = list.map(([k,v],i)=>
-    `<div><span class="dot" style="background:${PAL[i%PAL.length]}"></span>${esc(shorten(k))}　${v} 人（${(v/total*100).toFixed(0)}%）</div>`).join('');
+    `<div><span class="dot" style="background:${PAL[i%PAL.length]}"></span>${esc(k)}　${v} 人（${(v/total*100).toFixed(0)}%）</div>`).join('');
   return `<div class="donut-box">
     <div class="donut" style="background:conic-gradient(${stops.join(',')})">
       <div class="donut-c"><b>${total}</b><span>有效样本</span></div>
     </div><div class="legend">${legend}</div></div>`;
 }
-
 function crossBars(rows){
   const groups = ["AI漫剧","真人短剧","无明显偏好"];
   const themes = count(flat(rows,"theme")).slice(0,8).map(x=>x[0]);
   if(!themes.length) return '<div class="empty">该题暂无有效数据</div>';
   return themes.map(t=>{
-    const vals = groups.map(g=>rows.filter(r=>shorten(r.prefer||'')===g && (r.theme||[]).includes(t)).length);
+    const vals = groups.map(g=>rows.filter(r=>r.prefer===g && (r.theme||[]).includes(t)).length);
     const max = Math.max(...vals,1);
     return `<div class="group-row"><div class="group-lab">${esc(t)}</div>
       ${groups.map((g,i)=>`<div class="dual"><div class="track"><i style="width:${(vals[i]/max*100).toFixed(1)}%;background:${PAL[i]}"></i></div><small>${vals[i]}人</small></div>`).join('')}
     </div>`;
   }).join('');
 }
+function ratingBars(rows){
+  const stats = RATINGS.map(name=>{
+    const vals = rows.map(r=>(r.scores||{})[name]).filter(v=>v!=null);
+    const avg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+    return {name, avg, n:vals.length};
+  }).filter(x=>x.avg!=null);
+  if(!stats.length) return '<div class="empty">该题暂无有效数据</div>';
+  return stats.map(s=>`
+    <div class="bar-row">
+      <div class="bar-lab" title="${esc(s.name)}">${esc(s.name)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(s.avg/5*100).toFixed(1)}%;background:${PAL[0]}"></div></div>
+      <div class="bar-val">${s.avg.toFixed(2)} 分</div>
+    </div>`).join('');
+}
+function stackDist(rows){
+  const labels = ["很不符合/很不满意","不符合/不满意","一般","符合/满意","很符合/很满意"];
+  const colors = ["#ef6b6b","#f0994a","#cfd6e4","#5fc08a","#4f8ef7"];
+  const stats = RATINGS.map(name=>{
+    const vals = rows.map(r=>(r.scores||{})[name]).filter(v=>v!=null);
+    if(!vals.length) return null;
+    const cnt = [0,0,0,0,0];
+    vals.forEach(v=>cnt[v-1]++);
+    return {name, cnt, n:vals.length};
+  }).filter(Boolean);
+  if(!stats.length) return '<div class="empty">该题暂无有效数据</div>';
+  return stats.map(s=>`
+    <div class="stack-row">
+      <div class="stack-lab"><span>${esc(s.name)}</span><small>${s.n} 人作答</small></div>
+      <div class="stack">${s.cnt.map((c,i)=>`<i title="${labels[i]}：${c} 人" style="width:${(c/s.n*100).toFixed(1)}%;background:${colors[i]}"></i>`).join('')}</div>
+    </div>`).join('')
+    + `<div class="scale-legend">${labels.map((l,i)=>`<span class="dot" style="background:${colors[i]}"></span>${l}　`).join('')}</div>`;
+}
 
 function render(){
   const rows = active();
   const n = rows.length;
   const pref = count(rows.map(r=>r.prefer).filter(Boolean));
-  const ai = pref.filter(x=>/AI漫剧/.test(x[0])).reduce((s,x)=>s+x[1],0);
-  const real = pref.filter(x=>/真人短剧/.test(x[0])).reduce((s,x)=>s+x[1],0);
+  const ai = pref.filter(x=>x[0]==="AI漫剧").reduce((s,x)=>s+x[1],0);
+  const real = pref.filter(x=>x[0]==="真人短剧").reduce((s,x)=>s+x[1],0);
+  const none = pref.filter(x=>x[0]==="无明显偏好").reduce((s,x)=>s+x[1],0);
 
   document.getElementById('kpis').innerHTML = `
     <div class="kpi"><div class="lab">有效样本数</div><div class="num">${n}<small>份</small></div></div>
     <div class="kpi"><div class="lab">AI漫剧偏好人数</div><div class="num">${ai}<small>${n?(ai/n*100).toFixed(0):0}%</small></div></div>
     <div class="kpi"><div class="lab">真人短剧偏好人数</div><div class="num">${real}<small>${n?(real/n*100).toFixed(0):0}%</small></div></div>
-    <div class="kpi"><div class="lab">无明显偏好人数</div><div class="num">${n-ai-real}<small>${n?((n-ai-real)/n*100).toFixed(0):0}%</small></div></div>`;
+    <div class="kpi"><div class="lab">无明显偏好人数</div><div class="num">${none}<small>${n?(none/n*100).toFixed(0):0}%</small></div></div>`;
 
   document.getElementById('filterinfo').textContent = `当前筛选：${n} / ${DATA.length} 份`;
 
   let html = "";
   if(state.module==="用户画像"){
     html = `<div class="grid2">
-      <div class="card"><div class="title">年龄分布</div>${bars(count(rows.map(r=>r.age).filter(Boolean)),PAL[0],true)}</div>
-      <div class="card"><div class="title">偏好构成</div>${donut(count(rows.map(r=>r.prefer).filter(Boolean)))}</div>
+      <div class="card"><div class="title">性别构成</div>${donut(count(rows.map(r=>r.gender).filter(Boolean)))}</div>
+      <div class="card"><div class="title">观看经历</div>${donut(count(rows.map(r=>r.seen).filter(Boolean)))}</div>
+      <div class="card"><div class="title">年龄段分布</div>${bars(count(rows.map(r=>r.age).filter(Boolean)),PAL[0]," 人")}</div>
+      <div class="card"><div class="title">受访者身份</div>${bars(count(rows.map(r=>r.role).filter(Boolean)),PAL[2]," 人")}</div>
     </div>`;
   } else if(state.module==="观看习惯"){
-    html = `<div class="card"><div class="title">📺 观看时段（多选，按选择人次统计）</div>
-      ${bars(count(flat(rows,"period")),PAL[2],false)}</div>`;
+    html = `<div class="card"><div class="title">观看频率</div>${bars(count(rows.map(r=>r.freq).filter(Boolean)),PAL[3]," 人")}</div>
+      <div class="card"><div class="title">📺 观看时段（多选，按选择人次统计）</div>${bars(count(flat(rows,"period")),PAL[0]," 人次")}</div>
+      <div class="card"><div class="title">单次观看时长</div>${bars(count(rows.map(r=>r.dur).filter(Boolean)),PAL[1]," 人")}</div>`;
   } else if(state.module==="偏好与题材"){
-    html = `<div class="card"><div class="title">偏好构成</div>${donut(count(rows.map(r=>r.prefer).filter(Boolean)))}</div>
-      <div class="card"><div class="title">🎯 偏好题材排行（多选拆分）</div>${bars(count(flat(rows,"theme")),PAL[3],false)}</div>
+    html = `<div class="grid2">
+      <div class="card"><div class="title">整体偏好构成</div>${donut(pref)}</div>
+      <div class="card"><div class="title">🎯 偏好题材排行（多选拆分）</div>${bars(count(flat(rows,"theme")).slice(0,12),PAL[3]," 人次")}</div>
+    </div>
       <div class="card"><div class="title">🧩 不同偏好人群的题材差异</div>${crossBars(rows)}</div>`;
   } else if(state.module==="影响因素"){
-    html = `<div class="card"><div class="title">⚖️ 选择短剧时的影响因素（多选）</div>
-      ${bars(count(flat(rows,"factor")),PAL[1],false)}</div>`;
+    html = `<div class="card"><div class="title">⚖️ 选择短剧时的影响因素（多选）</div>${bars(count(flat(rows,"factor")),PAL[1]," 人次")}</div>`;
+  } else if(state.module==="认知评价"){
+    html = `<div class="card"><div class="title">⭐ 各项认知评价平均分（5 分制）</div>${ratingBars(rows)}</div>
+      <div class="card"><div class="title">📊 态度分布</div>${stackDist(rows)}</div>`;
   } else {
-    const ths = ["年龄段","偏好类型","观看时段","偏好题材","影响因素"];
+    const ths = ["年龄段","身份","性别","观看经历","偏好类型","观看时段","偏好题材","影响因素"];
     html = `<div class="card"><div class="title">📄 问卷原始数据（当前筛选结果）</div>
       <div class="scroll"><table><thead><tr>${ths.map(t=>`<th>${t}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r=>`<tr>${[r.age,r.prefer,r.period,(r.theme||[]).join('、'),(r.factor||[]).join('、')]
-        .map(v=>`<td>${esc(v||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+      <tbody>${rows.map(r=>`<tr>${[r.age,r.role,r.gender,r.seen,r.prefer,r.period,(r.theme||[]).join('、'),(r.factor||[]).join('、')]
+        .map(v=>`<td>${esc(v||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="scale-legend">共 ${n} 条记录</div></div>`;
   }
   document.getElementById('panel').innerHTML = html;
 }
 
-function chips(box, values, set){
-  box.innerHTML = values.map(v=>`<span class="chip ${set.has(v)?'on':''}" data-v="${esc(v)}">${esc(shorten(v))}</span>`).join('');
+function chips(boxId, values, set){
+  const box = document.getElementById(boxId);
+  box.innerHTML = values.map(v=>`<span class="chip ${set.has(v)?'on':''}" data-v="${esc(v)}">${esc(v)}</span>`).join('');
   [...box.children].forEach(el=>el.onclick=()=>{
     const v = el.dataset.v;
     set.has(v) ? set.delete(v) : set.add(v);
@@ -208,12 +257,6 @@ function chips(box, values, set){
     render();
   });
 }
-
-function initFilters(){
-  chips(document.getElementById('f-age'), uniq('age'), state.age);
-  chips(document.getElementById('f-prefer'), uniq('prefer'), state.prefer);
-}
-
 function initTabs(){
   const box = document.getElementById('tabs');
   box.innerHTML = MODULES.map(m=>`<div class="tab ${state.module===m?'on':''}" data-m="${m}">${m}</div>`).join('');
@@ -224,7 +267,11 @@ function initTabs(){
   });
 }
 
-initFilters(); initTabs(); render();
+chips('f-age', uniq('age'), state.age);
+chips('f-prefer', ["AI漫剧","真人短剧","无明显偏好"], state.prefer);
+chips('f-role', uniq('role'), state.role);
+initTabs();
+render();
 </script>
 </body>
 </html>
